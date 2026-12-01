@@ -1,0 +1,46 @@
+template:
+  inputs:
+    buffer_source:
+      required: true
+      type: string
+    contract:
+      required: true
+      type: string
+    mutants_json:
+      required: true
+      type: string
+  step:
+    agent:
+      uses: harnessAI@1.0.0
+      with:
+        connector: account.harnessAnthropic
+        env:
+          ANTHROPIC_MODEL: claude-sonnet-5-5
+        max_turns: "4"
+        prompt: |-
+          You classify Stryker mutation-test survivors on Hono's src/utils/buffer.ts.
+
+          Analyze the inputs below and immediately output the result. Do NOT search the filesystem, do NOT use any tools, do NOT call Glob/Read/Find. All data is in this prompt. Emit the markdown table in your FIRST response. Do not re-deliberate.
+
+          Output format — exactly these lines, nothing else, no prose before or after:
+
+          | id | location | mutator | class | rationale | suggested_assertion |
+          |----|----------|---------|-------|-----------|---------------------|
+          <one row per mutant>
+
+          class ∈ {MEANINGFUL_GAP, LIKELY_EQUIVALENT, UNCERTAIN}.
+          LIKELY_EQUIVALENT: no realistic input distinguishes mutant from original given CONTRACT and reachable paths.
+          MEANINGFUL_GAP: killable by a specific assertion pinning a CONTRACT clause.
+          UNCERTAIN: CONTRACT does not pin the behaviour.
+
+          Keep rationale under 15 words. Fill suggested_assertion only for MEANINGFUL_GAP (one line, vitest). Leave empty otherwise.
+          Reason strictly from BUFFER SOURCE and CONTRACT. Do not invent clauses.
+
+          MUTANTS (JSON):
+          <+inputs.mutants_json>
+
+          BUFFER SOURCE:
+          <+inputs.buffer_source>
+
+          CONTRACT:
+          <+inputs.contract>
