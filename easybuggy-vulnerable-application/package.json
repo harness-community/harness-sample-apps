@@ -8,7 +8,7 @@
     "node-uuid": "1.4.8",
     "express": "5.2.1",
     "gulp": "3.9.1",
-    "grunt": "0.4.5",
+    "grunt": "1.6.3",
     "babel-core": "6.26.3",
     "webpack": "3.12.0",
     "jquery": "1.12.4",
