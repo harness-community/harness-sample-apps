@@ -14,3 +14,5 @@ node src/cli.js examples/weekend-trip.json
 Each expense names who paid, the dollar amount, and who shares the cost. The splitter turns dollars into cents, divides leftover cents fairly, and prints the fewest payments that bring the group back to zero.
 
 Testing it out at the Harness Meetup 2026!
+
+Testing it post fixing the bugs at Harness Meetup 2026!
