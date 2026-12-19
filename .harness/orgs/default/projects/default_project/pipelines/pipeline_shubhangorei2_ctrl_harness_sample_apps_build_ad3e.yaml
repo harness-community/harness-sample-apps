@@ -15,6 +15,16 @@ pipeline:
       build-intelligence:
         enabled: true
       steps:
+        - name: Commit Summary
+          id: commit_summary
+          run:
+            script: |-
+              echo "Repository : ${{ trigger.payload.repository.full_name }}"
+              echo "Branch     : ${{ trigger.branch }}"
+              echo "Commit SHA : ${{ trigger.commitSha }}"
+              echo "Author     : ${{ trigger.payload.head_commit.author.name }}"
+              echo "Message    : ${{ trigger.payload.head_commit.message }}"
+              echo "Commit URL : ${{ trigger.payload.head_commit.url }}"
         - name: Build and Test ti-java-demo
           id: build_test_ti_java_demo
           run:
