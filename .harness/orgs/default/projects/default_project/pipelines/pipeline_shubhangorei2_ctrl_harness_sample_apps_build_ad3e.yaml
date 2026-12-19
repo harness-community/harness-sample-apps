@@ -1,0 +1,37 @@
+pipeline:
+  id: pipeline_shubhangorei2_ctrl_harness_sample_apps_build_ad3e
+  name: pipeline_shubhangorei2_ctrl_harness_sample_apps_build_ad3e
+  stages:
+    - name: Build and Test
+      id: build_and_test
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      build-intelligence:
+        enabled: true
+      steps:
+        - name: Build and Test ti-java-demo
+          id: build_test_ti_java_demo
+          run:
+            shell: bash
+            script: |-
+              export CI=true
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq openjdk-11-jdk maven
+              export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+              export PATH="$JAVA_HOME/bin:$PATH"
+              java -version
+              mvn --version
+              cd ti-java-demo
+              mvn -B verify
+            report:
+              type: junit
+              paths:
+                - ti-java-demo/target/surefire-reports/*.xml
+  tags:
+    onboarding: "true"
