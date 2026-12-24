@@ -1,0 +1,10 @@
+name: setup-project
+description: Print the toolchain versions used by this project.
+runs:
+  using: composite
+  steps:
+    - name: Show toolchain
+      shell: bash
+      run: |
+        node --version
+        npm --version
