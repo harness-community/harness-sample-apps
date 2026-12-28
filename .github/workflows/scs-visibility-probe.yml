@@ -1,0 +1,19 @@
+name: scs-visibility-probe
+
+# Manual trigger only. The job is disabled with `if: false`, so it is
+# skipped even when dispatched. No push, pull_request or schedule triggers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
